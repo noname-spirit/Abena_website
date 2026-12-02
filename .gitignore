@@ -1,0 +1,5 @@
+_travail/
+.DS_Store
+.vercel
+.env*
+node_modules/

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABENA · Aperçu mobile</title>
+<style>
+  :root{--bg:#1c231d;--ink:#f4eee3;--muted:rgba(244,238,227,.55)}
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{background:radial-gradient(circle at 50% 30%,#2a3328,var(--bg) 70%);color:var(--ink);font:500 13px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;overflow:hidden}
+  .phone{position:relative;width:393px;height:852px;flex:none;transform-origin:center;border-radius:58px;padding:12px;background:#0b0b0b;box-shadow:0 0 0 2px #2c2c2c,0 0 0 5px #111,0 50px 100px -30px rgba(0,0,0,.8)}
+  .screen{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden;background:#fff}
+  iframe{width:100%;height:100%;border:0;display:block}
+  .island{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000;z-index:3;pointer-events:none}
+  .bar{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:rgba(0,0,0,.35);z-index:3;pointer-events:none}
+  .btn-side{position:absolute;width:4px;border-radius:2px;background:#222}
+  .tools{display:flex;gap:10px;align-items:center}
+  .tools button,.tools a{padding:9px 16px;border-radius:999px;border:1px solid rgba(244,238,227,.25);background:none;color:var(--ink);font:inherit;cursor:pointer;text-decoration:none}
+  .tools button:hover,.tools a:hover{background:rgba(244,238,227,.08)}
+  .tools span{color:var(--muted)}
+</style>
+</head>
+<body>
+  <div class="phone">
+    <span class="btn-side" style="left:-4px;top:150px;height:30px"></span>
+    <span class="btn-side" style="left:-4px;top:200px;height:56px"></span>
+    <span class="btn-side" style="left:-4px;top:266px;height:56px"></span>
+    <span class="btn-side" style="right:-4px;top:220px;height:90px"></span>
+    <div class="screen">
+      <div class="island"></div>
+      <iframe id="f" src="abena-maquette-site-noname-spirit.html" title="Maquette ABENA mobile"></iframe>
+      <div class="bar"></div>
+    </div>
+  </div>
+  <div class="tools">
+    <span>iPhone 393 × 852</span>
+    <button type="button" onclick="var f=document.getElementById('f');f.src=f.getAttribute('src')">Rejouer l'intro</button>
+    <a href="abena-maquette-site-noname-spirit.html" target="_blank">Version bureau</a>
+  </div>
+<script>
+  var p=document.querySelector('.phone');
+  function fit(){var s=Math.min(1,(innerHeight-90)/876,(innerWidth-40)/417);p.style.transform='scale('+s+')';p.style.margin=(-(1-s)*426)+'px 0'}
+  addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
